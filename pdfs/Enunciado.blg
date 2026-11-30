@@ -1,0 +1,46 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Enunciado.aux
+The style file: unsrt.bst
+Database file #1: Practicas/2627/Practica_Final/refs.bib
+You've used 14 entries,
+            1791 wiz_defined-function locations,
+            520 strings with 6705 characters,
+and the built_in function-call counts, 4294 in all, are:
+= -- 380
+> -- 225
+< -- 6
++ -- 80
+- -- 66
+* -- 283
+:= -- 652
+add.period$ -- 45
+call.type$ -- 14
+change.case$ -- 14
+chr.to.int$ -- 0
+cite$ -- 14
+duplicate$ -- 197
+empty$ -- 383
+format.name$ -- 66
+if$ -- 980
+int.to.chr$ -- 0
+int.to.str$ -- 14
+missing$ -- 14
+newline$ -- 73
+num.names$ -- 14
+pop$ -- 54
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 120
+stack$ -- 0
+substring$ -- 307
+swap$ -- 78
+text.length$ -- 6
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 0
+while$ -- 38
+width$ -- 16
+write$ -- 154
