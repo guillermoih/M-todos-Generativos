@@ -17,16 +17,15 @@ jobs:
     - name: Compile LaTeX to PDF
       run: |
         mkdir pdfs
-        for file in Slides/*.tex; do
-          filename=$(basename "$file" .tex)
-          latexmk -xelatex -interaction=nonstopmode -output-directory=pdfs "$file"
-        done
+        tex_files=(Slides/*.tex Practicas/*/*.tex)
+        if [ ${#tex_files[@]} -eq 0 ]; then
+          echo "No se encontraron archivos .tex para compilar."
+          exit 0
+        fi
         
-        for folder in Practicas/*; do
-            for file in "$folder"/*.tex; do
-              filename=$(basename "$file" .tex)
-              latexmk -xelatex -interaction=nonstopmode -output-directory=pdfs "$file"
-            done
+        for file in "${tex_files[@]}"; do
+          echo "Compilando: $file"
+          latexmk -xelatex -interaction=nonstopmode -output-directory=pdfs "$file"
         done
 
     - name: Deploy PDFs to 'pdf' branch
