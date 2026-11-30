@@ -15,14 +15,19 @@ jobs:
       uses: actions/checkout@v4
         
     - name: Compile LaTeX to PDF
+      shell: bash
       run: |
-        mkdir pdfs
+        set -euo pipefail
+        shopt -s nullglob
+
+        mkdir -p pdfs
+
         tex_files=(Slides/*.tex Practicas/*/*.tex)
         if [ ${#tex_files[@]} -eq 0 ]; then
           echo "No se encontraron archivos .tex para compilar."
           exit 0
         fi
-        
+
         for file in "${tex_files[@]}"; do
           echo "Compilando: $file"
           latexmk -xelatex -interaction=nonstopmode -output-directory=pdfs "$file"
