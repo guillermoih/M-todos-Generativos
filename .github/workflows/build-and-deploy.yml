@@ -21,6 +21,13 @@ jobs:
           filename=$(basename "$file" .tex)
           latexmk -xelatex -interaction=nonstopmode -output-directory=pdfs "$file"
         done
+        
+        for folder in Practicas/*; do
+            for file in "$folder"/*.tex; do
+              filename=$(basename "$file" .tex)
+              latexmk -xelatex -interaction=nonstopmode -output-directory=pdfs "$file"
+            done
+        done
 
     - name: Deploy PDFs to 'pdf' branch
       env:
