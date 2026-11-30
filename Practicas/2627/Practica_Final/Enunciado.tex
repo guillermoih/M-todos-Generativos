@@ -1,0 +1,122 @@
+\documentclass[a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, margin=3.5cm]{geometry}
+
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage[newfloat]{minted}
+\usepackage[nolist]{acronym}
+\usepackage{glossaries}
+\usepackage[
+    type={CC},
+    modifier={by-nc-sa},
+    version={3.0},
+]{doclicense}
+
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.6pt}
+
+\pagestyle{fancy}
+\setlength\headheight{50pt}
+\lhead{\includegraphics[height=1.5cm]{Practicas/logos/upm_logo}}
+\chead{Métodos generativos\\\vspace{.5em} Práctica Final\\\vspace{-.1em}}
+\rhead{\includegraphics[height=1.5cm]{Practicas/logos/etsisi_logo}}
+\lfoot{\textbf{Práctica global}}
+\cfoot{}
+\rfoot{\thepage}
+
+\parskip 1.1ex % paragraph spacing
+
+\newacronym{ae}{AE}{Autoencoder}
+\newacronym{vae}{VAE}{Variational Autoencoder}
+\newacronym{gan}{GAN}{Generative Adversarial Network}
+
+\begin{document}
+
+\section*{Normativa}
+
+\begin{itemize}
+    \item La práctica se realizará en grupos de 5 alumnos con la siguiente distribución:
+    \begin{itemize}
+        \item 2 alumnos del Grado de Ingeniería del Software
+        \item 1 alumno del Grado de Ingeniería de Computadores
+        \item 1 alumno del Grado de Ciencia de Datos e Inteligencia Artificial
+        \item 1 alumno comodín de cualquier titulación (menos Ing. del Software)
+    \end{itemize}
+    \item Si se detecta cualquier sospecha de copia conllevará un 0.
+    \item Se penalizará el uso de LLMs sin criterio para redactar el contenido o generar el código. El alumno siempre es el último responsable de su trabajo.
+\end{itemize}
+
+\section{Objetivo de la práctica}
+El propósito del proyecto es que se ponga en práctica los conocimientos adquiridos durante la asignatura. Para ello se debe desarrollar una aplicación práctica haciendo uso de los métodos vistos en clase que den solución a un problema de vuestra elección. Este proyecto debe incluir en una revisión del estado-del-arte del tema elegido y una solución o propuesta con el conocimiento adquirido.
+
+Se debe entregar todo el código fuente asociado al proyecto (o un enlace a un repositorio público con el mismo), así como un informe realizado en \LaTeX\footnote{Podéis emplear Overleaf para desarrollar el informe en \LaTeX. Tenéis disponibles distintas plantillas de la UPM desde \url{https://www.overleaf.com/gallery/tagged/upmadrid}.}.
+
+La aplicación deberá ser desarrollada usando un modelo generativo de los vistos en clase, ya sea un \gls{ae}, \gls{vae}, \gls{gan}, Diffusion model o Transformer. El modelo debe cubrir un tema interesante sobre el cuál debe proponer alguna mejora, cambio o estudio del funcionamiento del mismo. Para tener referencia, se proporciona una lista de temas de referencia, el cual, en caso de que se quiera escoger, debe ser consultado antes al profesor, para confirmar la disponibilidad del mismo. Asimismo se podrán proponer temas nuevos por parte de los grupos.
+
+\section{Entrega en Moodle}
+Un alumno por grupo deberá subir a Moodle un archivo .pdf (de aproximadamente 3$\sim$5 páginas, pero sin límite explícito) explicando la lógica seguida a la hora de diseñar, entrenar y evaluar los modelos generados. Para ello es imprescindible que se realice una explicación lógica y consecuente con los fundamentos vistos en la asignatura sobre cada decisión tomada.
+
+El .pdf debe tener dos secciones diferenciadas: 1) estudio del estado-del-arte, donde el grupo analiza el trabajo disponible en la literatura, identificando puntos claves y fundamentos que luego posicionarán su propuesta en la investigación actual; y 2) metodología, que explicará qué se propone, el por qué, sus resultados y conclusiones.
+
+Además se deberán subir el código fuente correspondiente con la metodología propuesta, como prueba del funcionamiento de lo anteriormente descrito.
+
+\section{Presentaciones en clase}
+Los trabajos realizados además deberán presentarse en clase entre los días 15 y 16 de diciembre de 15:00 a 17:00. Cada presentación deberá tener una duración de 10 minutos, durante los que se deberán cubrir los aspectos entregados.
+
+\section*{Propuestas de temas}
+\begin{itemize}
+    \item Unpaired domain-to-domain translation \cite{zhu2017unpaired, sasaki2021unit}.
+    \begin{itemize}
+        \item Con \glspl{ae}, \glspl{vae}, \glspl{gan}, Modelos de Diffusion, Transformers, ...
+        \item Se recomienda centrarse en una arquitectura.
+    \end{itemize}
+
+    \item Regulación a nivel europeo de modelos generativos \cite{hacker2023regulating}.
+    \begin{itemize}
+        \item EU AI Act y legislaciones similares nacionales, regionales, ...
+    \end{itemize}
+
+    \item Ética en uso de IA generativa \cite{bianchi2023easily}.
+    \begin{itemize}
+        \item Sesgos de género, raza, comportamientos indeseados, ...
+    \end{itemize}
+
+    \item Guardrails en LLMS \cite{rebedea2023nemo}.
+
+    \item Alineamiento de LLMs \cite{rafailov2023direct}.
+
+    \item Ataques adversarios \cite{xiao2018generating}.
+    \begin{itemize}
+        \item Generación de ejemplos sintéticos que consiguen engañar a las IAs
+    \end{itemize}
+
+    \item Detección forense de uso de IA \cite{corvi2023detection}
+
+    \item Generacion de videos con Diffusion models, GANs, ... \cite{ho2022video}
+
+    \item Generación de música \cite{schneider2023mo}.
+
+    \item Compresión de modelos, tanto transformers como CNNs \cite{frantar2022gptq}.
+
+    \item Modelos multimodales \cite{radford2021learning}.
+
+    \item Superresolución \cite{saharia2022image}.
+    \begin{itemize}
+        \item DLSS y similares
+    \end{itemize}
+
+    \item Separabilidad de espacios latentes (disentaglement) \cite{kim2018disentangling}
+    \begin{itemize}
+        \item Cómo se puede ordenar un espacio latente
+    \end{itemize}
+    
+\end{itemize}
+\bibliographystyle{unsrt}
+\bibliography{Practicas/2627/Practica_Final/refs}
+\end{document}

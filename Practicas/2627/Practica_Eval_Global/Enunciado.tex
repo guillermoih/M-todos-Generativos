@@ -48,7 +48,7 @@
 \begin{itemize}
     \item La práctica es de carácter \textbf{estrictamente individual}. Cada alumno deberá desarrollar, entrenar y documentar su propio trabajo de forma autónoma.
     \item No se permite bajo ningún concepto la \textbf{réplica o copia de trabajos} (ni de otros compañeros, ni de entregas anteriores/propias recicladas sin autorización explícita, ni reproducciones literales de repositorios o soluciones de terceros). Cualquier indicio de copia o réplica indebida conllevará un \textbf{0} en la práctica.
-    \item No se podrán utilizar modelos entrenados con la técnica de \textit{fine-tunning} para los modelos generativos visuales (deberán entrenarse desde cero con el dataset provisto). En el bloque de \gls{LLM} únicamente se permiten flujos ligeros (\textit{prompting} estructurado o inferencia básica sin reentrenamiento de pesos).
+    \item No se podrán utilizar modelos entrenados con la técnica de \textit{fine-tunning} para los modelos generativos visuales (deberán entrenarse desde cero con el dataset provisto). Los \gls{LLM} podrán introducir técnicas de \textit{fine-tunning} o flujos ligeros (\textit{prompting} estructurado o inferencia básica sin reentrenamiento de pesos).
     \item Se penalizará el uso de \glspl{LLM} sin criterio para redactar la memoria o generar el código. El alumno siempre es el último responsable de su trabajo y deberá justificar cada línea de código y cada decisión arquitectónica entregada.
 \end{itemize}
 
@@ -63,7 +63,7 @@ La evaluación de esta práctica por evaluación global, recaerá íntegramente 
 \begin{enumerate}
     \item \textbf{Modelos de espacio latente conjuntos (\gls{AE} y \gls{VAE}):}
     \begin{itemize}
-        \item Entrenamiento e inferencia desde cero sobre pares de \textbf{imagen de hoja y máscara de segmentación} (redimensionadas de forma homogénea a un formato de $64\times 64$), de modo que el decodificador genere \textbf{tanto la imagen de la hoja como su máscara de segmentación asociada} para cada muestra generada (p.\ ej., mediante representación conjunta multicanal RGB + máscara o doble cabezal/salida sincronizada).
+        \item Entrenamiento e inferencia con \gls{AE} y \gls{VAE} desde cero sobre pares de \textbf{imagen de hoja y máscara de segmentación} (redimensionadas de forma homogénea a un formato de $64\times 64$), de modo que el decodificador genere \textbf{tanto la imagen de la hoja como su máscara de segmentación asociada} (p.\ ej., mediante representación conjunta multicanal RGB + máscara o doble cabezal/salida sincronizada).
         \item Análisis de reconstrucción (evaluando tanto la imagen como la máscara), interpolación continua en el espacio latente y generación de pares hoja-máscara híbridos que fusionen rasgos visuales (forma de hoja, textura y patrón de lesión) entre ejemplares externos no incluidos en el entrenamiento.
         \item Generación de nuevos pares de imágenes (hoja-mascara). Este paso será obligatorio para la generación de nuevos casos no existentes que no podrán ser variaciones de casos del conjunto real del dataset.
     \end{itemize}
@@ -97,6 +97,8 @@ Para que la práctica pueda ser evaluada, el entregable debe permitir verificar 
     \item \textbf{Examen escrito:} Como se ha indicado anteriormente, la práctica se evaluará mediante un examen escrito, donde el alumno deberá ser capaz de explicar lo realizado en la práctica, así como los fundamentos teóricos que sustentan sus decisiones. El objetivo del examen es evaluar que el alumno es el responsable de su trabajo y por tanto conoce lo entregado y el por qué de ello.
     \item \textbf{Criterios de calificación:} Se valorará el carácter original e individual del trabajo, el rigor en la explicación de los puntos clave y del desglose de capas, la claridad y comentarios del código fuente, la calidad de las generaciones conjuntas (imagen + máscara) en \gls{AE}/\gls{VAE}, la calidad visual y métrica de los modelos condicionados, la coherencia del módulo \gls{LLM} y la reproducibilidad total de los enlaces entregados.
 \end{itemize}
+
+\textbf{La fecha máxima de entrega será el día 7 de enero a las 23:55}.
 
 \doclicenseThis
 \end{document}
