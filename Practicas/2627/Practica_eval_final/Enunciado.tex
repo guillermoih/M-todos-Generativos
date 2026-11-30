@@ -1,0 +1,102 @@
+\documentclass[a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, margin=3.5cm]{geometry}
+
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage[breaklinks=true]{hyperref}
+\usepackage[newfloat]{minted}
+\usepackage[nolist]{acronym}
+\usepackage{glossaries}
+\usepackage[
+    type={CC},
+    modifier={by-nc-sa},
+    version={3.0},
+]{doclicense}
+
+\hypersetup{breaklinks=true}
+
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.6pt}
+
+\pagestyle{fancy}
+\setlength\headheight{50pt}
+\lhead{\includegraphics[height=1.5cm]{Practicas/logos/upm_logo}}
+\chead{Métodos generativos\\\vspace{.5em} Práctica evaluación global\\\vspace{-.1em}}
+\rhead{\includegraphics[height=1.5cm]{Practicas/logos/etsisi_logo}}
+\lfoot{\textbf{Proyecto evaluación final:} Generación latente conjunta, modelos de difusión y LLMs}
+\cfoot{}
+\rfoot{\thepage}
+
+\parskip 1.1ex % paragraph spacing
+\newglossaryentry{IA}{name={IA},description={Inteligencia Artificial}}
+\newglossaryentry{AE}{name={AE},description={Autoencoder}}
+\newglossaryentry{VAE}{name={VAE},description={Variational Autoencoder}}
+\newglossaryentry{GAN}{name={GAN},description={Generative Adversarial Network}}
+\newglossaryentry{DM}{name={Diffusion Model},description={Modelo generativo basado en difusión}}
+\newglossaryentry{ViT}{name={ViT},description={Vision Transformer}}
+\newglossaryentry{LLM}{name={LLM},description={Large Language Model}}
+
+\begin{document}
+
+\section*{Normativa}
+
+\begin{itemize}
+    \item La práctica es de carácter \textbf{estrictamente individual}. Cada alumno deberá desarrollar, entrenar y documentar su propio trabajo de forma autónoma.
+    \item No se permite bajo ningún concepto la \textbf{réplica o copia de trabajos} (ni de otros compañeros, ni de entregas anteriores/propias recicladas sin autorización explícita, ni reproducciones literales de repositorios o soluciones de terceros). Cualquier indicio de copia o réplica indebida conllevará un \textbf{0} en la práctica.
+    \item No se podrán utilizar modelos entrenados con la técnica de \textit{fine-tunning} para los modelos generativos visuales (deberán entrenarse desde cero con el dataset provisto). En el bloque de \gls{LLM} únicamente se permiten flujos ligeros (\textit{prompting} estructurado o inferencia básica sin reentrenamiento de pesos).
+    \item Se penalizará el uso de \glspl{LLM} sin criterio para redactar la memoria o generar el código. El alumno siempre es el último responsable de su trabajo y deberá justificar cada línea de código y cada decisión arquitectónica entregada.
+\end{itemize}
+
+\section{Objetivo de la práctica}
+\textbf{Dataset:} Para esta práctica final se utilizará el dataset de fitopatología vegetal \href{https://www.kaggle.com/datasets/fakhrealam9537/leaf-disease-segmentation-dataset}{\textbf{Leaf Disease Segmentation Dataset}}, disponible en Kaggle (\nolinkurl{https://www.kaggle.com/datasets/fakhrealam9537/leaf-disease-segmentation-dataset}). Este conjunto de datos contiene imágenes a color de hojas afectadas por distintas patologías junto con sus correspondientes \textbf{máscaras de segmentación} que delimitan las regiones de tejido sano y dañado.
+
+El objetivo de la práctica es desarrollar un \textbf{sistema generativo completo e integrador} sobre este dominio botánico que abarque la generación conjunta de imagen y máscara en espacios latentes (\gls{AE} y \gls{VAE}), la síntesis condicionada a partir de máscaras de lesión (\gls{GAN}, \gls{DM} o \gls{ViT}) y la generación automatizada de informes fitopatológicos sencillos mediante un \gls{LLM}.
+
+\section{Requisitos técnicos y bloques del entregable}
+La evaluación de esta práctica por evaluación global, recaerá íntegramente sobre los resultados del examen escrito que se realizará el 14 de enero de 2027 de 15:00 - 18:00 en el aula 3101. Dicho esto, será imprescindible la entrega en moodle de un archivo .pdf con la memoria de la práctica realizada, así como los archivos ejecutables realizados. Esta práctica deberá cubrir los siguientes cuatro bloques:
+
+\begin{enumerate}
+    \item \textbf{Modelos de espacio latente conjuntos (\gls{AE} y \gls{VAE}):}
+    \begin{itemize}
+        \item Entrenamiento e inferencia desde cero sobre pares de \textbf{imagen de hoja y máscara de segmentación} (redimensionadas de forma homogénea a un formato de $64\times 64$), de modo que el decodificador genere \textbf{tanto la imagen de la hoja como su máscara de segmentación asociada} para cada muestra generada (p.\ ej., mediante representación conjunta multicanal RGB + máscara o doble cabezal/salida sincronizada).
+        \item Análisis de reconstrucción (evaluando tanto la imagen como la máscara), interpolación continua en el espacio latente y generación de pares hoja-máscara híbridos que fusionen rasgos visuales (forma de hoja, textura y patrón de lesión) entre ejemplares externos no incluidos en el entrenamiento.
+        \item Generación de nuevos pares de imágenes (hoja-mascara). Este paso será obligatorio para la generación de nuevos casos no existentes que no podrán ser variaciones de casos del conjunto real del dataset.
+    \end{itemize}
+
+    \item \textbf{Generación condicionada por máscaras de lesión (\gls{GAN}, \gls{DM} o \gls{ViT}):}
+    \begin{itemize}
+        \item Implementación y entrenamiento desde cero de al menos dos arquitecturas condicionada por máscaras de segmentación (por ejemplo, \textit{Pix2Pix}/\textit{Conditional GAN}, \textit{Conditional Diffusion Model} o arquitectura híbrida con \gls{ViT}) capaz de sintetizar una hoja realista cuya lesión respete la geometría de la máscara de entrada.
+        \item Evaluación cuantitativa y cualitativa de las imágenes sintetizadas mediante las métricas vistas en clase (FID, IS, LPIPS o métricas de coherencia respecto a la máscara).
+    \end{itemize}
+
+    \item \textbf{Módulo sencillo de generación textual con \gls{LLM}:}
+    \begin{itemize}
+        \item Integración de un \gls{LLM} ligero (mediante API o ejecución local cuantizada) que reciba métricas extraídas de la máscara de segmentación (porcentaje de área afectada, número de focos de lesión, distribución espacial) junto con la imagen sintetizada y genere una ficha diagnóstica estructurada o recomendaciones agronómicas breves.
+    \end{itemize}
+
+    \item \textbf{Análisis arquitectónico detallado y trazabilidad del código:}
+    \begin{itemize}
+        \item \textbf{Explicación de puntos clave por modelo:} Para cada arquitectura utilizada (\gls{AE} y \gls{VAE} conjuntos, modelo condicionado/\gls{DM} y flujo \gls{LLM}), se debe incluir un análisis en profundidad de sus fundamentos matemáticos, función de pérdida (incluyendo cómo se pondera y optimiza conjuntamente la pérdida de imagen y la de máscara en \gls{AE}/\gls{VAE}), estrategia de condicionamiento y comportamiento durante el entrenamiento.
+        \item \textbf{Desglose exacto del código y de las capas:} La memoria debe referenciar y comentar explícitamente el código implementado en cada modelo, detallando capa por capa (dimensiones de entrada/salida, tamaños de \textit{kernel}, \textit{strides}, funciones de activación, capas de normalización, bloques residuales o de atención, generación conjunta de imagen y máscara, y mecanismo de inyección de la máscara o paso de tiempo $t$ en difusión).
+    \end{itemize}
+\end{enumerate}
+
+\textbf{Uso de \gls{IA} y \glspl{LLM}:} Para la realización de las prácticas se podrá hacer uso de \gls{IA} siempre y cuando el alumno adquiera los conocimientos necesarios y comprenda en su totalidad el trabajo entregado. Las herramientas actuales de \gls{IA} pueden ser útiles para realizar proyectos, pero el criterio del alumnado es el factor que se evalúa esencialmente en la asignatura.
+
+\section{Evaluación y enlaces reproducibles}
+Para que la práctica pueda ser evaluada, el entregable debe permitir verificar y probar de forma directa todo el código desarrollado:
+
+\begin{itemize}
+    \item \textbf{Enlaces ejecutables obligatorios:} Se deberán proporcionar enlaces directos y funcionales (por ejemplo, \textbf{Google Colab}, \textbf{Kaggle Notebooks} o repositorio \textbf{GitHub} propio del alumno con \textit{notebooks} listos para ejecutar) donde el equipo docente pueda probar la inferencia y ejecución de cada modelo sin errores de dependencias, incluyendo enlaces a los pesos entrenados (\textit{checkpoints}) si el entrenamiento completo supera los tiempos de sesión estándar.
+    \item \textbf{Memoria técnica final en PDF} (redactada preferiblemente en \LaTeX) con la fundamentación teórica, explicación de puntos clave, comentarios detallados de código y arquitectura capa por capa, y análisis de resultados.
+    \item \textbf{Examen escrito:} Como se ha indicado anteriormente, la práctica se evaluará mediante un examen escrito, donde el alumno deberá ser capaz de explicar lo realizado en la práctica, así como los fundamentos teóricos que sustentan sus decisiones. El objetivo del examen es evaluar que el alumno es el responsable de su trabajo y por tanto conoce lo entregado y el por qué de ello.
+    \item \textbf{Criterios de calificación:} Se valorará el carácter original e individual del trabajo, el rigor en la explicación de los puntos clave y del desglose de capas, la claridad y comentarios del código fuente, la calidad de las generaciones conjuntas (imagen + máscara) en \gls{AE}/\gls{VAE}, la calidad visual y métrica de los modelos condicionados, la coherencia del módulo \gls{LLM} y la reproducibilidad total de los enlaces entregados.
+\end{itemize}
+
+\doclicenseThis
+\end{document}
