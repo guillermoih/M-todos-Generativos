@@ -22,7 +22,7 @@ jobs:
 
         mkdir -p pdfs
 
-        tex_files=(Slides/*.tex Practicas/*/*.tex)
+        tex_files=(Slides/*.tex Practicas/*/*/*.tex)
         if [ ${#tex_files[@]} -eq 0 ]; then
           echo "No se encontraron archivos .tex para compilar."
           exit 0
